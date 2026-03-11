@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #065f46;
+  --color-primary-light: #10b981;
+  --color-secondary: #0f766e;
+  --color-accent: #f59e0b;
+  --color-surface: #f8fafc;
+  --color-surface-dark: #f1f5f9;
+
+  --radius-jem: 0.5rem;
+
+  --shadow-jem: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-jem-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+:root {
+  --background: var(--color-surface);
+  --foreground: #0f172a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #020617;
+    --foreground: #f8fafc;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-jem;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-emerald-700 text-white font-semibold py-2 px-6 rounded-jem transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md cursor-pointer;
+  }
+}
